@@ -1,0 +1,755 @@
+{
+ "editing-house": {
+  "for": "Films, documentaries, YouTube, podcasts with video, shorts and reels",
+  "config": {
+   "cloth": "HOOK FIRST",
+   "slogans": [
+    "THE GUARD SEES EVERY FRAME",
+    "CUT IT SHORTER",
+    "NO SHOT TWICE",
+    "SOUND IS HALF"
+   ],
+   "appsLine": "DaVinci Resolve, Premiere and other windows",
+   "trades": {
+    "log": {
+     "bench": "sort",
+     "name": "Logging"
+    },
+    "story": {
+     "bench": "type",
+     "name": "Paper edit"
+    },
+    "edit": {
+     "bench": "saw",
+     "name": "Picture edit"
+    },
+    "sound": {
+     "bench": "forge",
+     "name": "Sound"
+    },
+    "motion": {
+     "bench": "forge",
+     "name": "Titles and graphics"
+    },
+    "shorts": {
+     "bench": "saw",
+     "name": "Shorts"
+    },
+    "check": {
+     "bench": "scout",
+     "name": "Inspection"
+    }
+   }
+  },
+  "crew": [
+   {
+    "id": "anya",
+    "name": "Anya",
+    "trade": "log",
+    "job": "Transcribe and log all footage",
+    "steps": [
+     "List every file with length and format",
+     "Transcribe",
+     "Tag the best moments with timecodes"
+    ],
+    "done_means": "Every clip has a line; ten best moments have timecodes that play what they say"
+   },
+   {
+    "id": "boris",
+    "name": "Boris",
+    "trade": "story",
+    "job": "Write the paper edit, hook first",
+    "steps": [
+     "Three hooks to choose from",
+     "Order of scenes",
+     "Lines with timecodes"
+    ],
+    "done_means": "Reads as a story on paper and fits the wanted length"
+   },
+   {
+    "id": "vera",
+    "name": "Vera",
+    "trade": "edit",
+    "job": "Cut the main film",
+    "steps": [
+     "Rough cut",
+     "Pacing pass",
+     "Cutaways",
+     "Export for review"
+    ],
+    "done_means": "Right length and format, no black gaps, no repeated shot"
+   },
+   {
+    "id": "oleg",
+    "name": "Oleg",
+    "trade": "sound",
+    "job": "Clean and mix the sound",
+    "steps": [
+     "Clean the speech",
+     "Music and effects",
+     "Levels"
+    ],
+    "done_means": "Speech clear on a phone, nothing clips, about -14 LUFS for the web"
+   },
+   {
+    "id": "mila",
+    "name": "Mila",
+    "trade": "motion",
+    "job": "Titles, lower thirds and captions",
+    "steps": [
+     "Style frame to approve",
+     "Titles",
+     "Captions"
+    ],
+    "done_means": "Every name and caption spelled right, inside the safe area"
+   },
+   {
+    "id": "lev",
+    "name": "Lev",
+    "trade": "shorts",
+    "job": "Vertical cuts from the finished film",
+    "steps": [
+     "Pick the moments",
+     "Reframe",
+     "Captions",
+     "Export"
+    ],
+    "done_means": "9:16, face in frame, hook in the first two seconds"
+   }
+  ],
+  "inspect": [
+   "black or frozen frames",
+   "the same shot used twice",
+   "bad crops",
+   "caption typos",
+   "clipped sound or music over speech",
+   "wrong length, size or frame rate",
+   "a quote cut so that its meaning changes"
+  ],
+  "rules": [
+   "Never move, rename, overwrite or delete original footage. Work on copies.",
+   "Never change what somebody said or meant.",
+   "Number every version: v1, v2, v3.",
+   "Say so when music could get the video muted or claimed.",
+   "If the editing app can't be controlled directly, deliver a rendered cut plus a timeline file to import (EDL, FCPXML or OTIO)."
+  ]
+ },
+ "motion-graphics": {
+  "for": "Title sequences, explainers, logo animations, ads, social loops",
+  "config": {
+   "cloth": "EASE EVERYTHING",
+   "slogans": [
+    "THE GUARD COUNTS FRAMES",
+    "NO LINEAR KEYFRAMES",
+    "HOLD THE LAST FRAME",
+    "ALIGN TO THE GRID"
+   ],
+   "appsLine": "After Effects, Blender and other windows",
+   "trades": {
+    "board": {
+     "bench": "type",
+     "name": "Storyboard"
+    },
+    "style": {
+     "bench": "forge",
+     "name": "Style frames"
+    },
+    "anim": {
+     "bench": "forge",
+     "name": "Animation"
+    },
+    "three": {
+     "bench": "mine",
+     "name": "3D"
+    },
+    "sound": {
+     "bench": "saw",
+     "name": "Sound"
+    },
+    "check": {
+     "bench": "scout",
+     "name": "Inspection"
+    }
+   }
+  },
+  "crew": [
+   {
+    "id": "anya",
+    "name": "Anya",
+    "trade": "board",
+    "job": "Write and board the piece",
+    "steps": [
+     "Script with timings",
+     "Rough boards",
+     "Animatic"
+    ],
+    "done_means": "Timed animatic that makes sense with the sound off"
+   },
+   {
+    "id": "boris",
+    "name": "Boris",
+    "trade": "style",
+    "job": "Set the look",
+    "steps": [
+     "Two directions",
+     "One finished style frame",
+     "Colors, type and spacing written down"
+    ],
+    "done_means": "One frame approved, every value written down"
+   },
+   {
+    "id": "vera",
+    "name": "Vera",
+    "trade": "anim",
+    "job": "Animate the scenes",
+    "steps": [
+     "Blocking",
+     "Timing and easing",
+     "Details",
+     "Render"
+    ],
+    "done_means": "No jumps between scenes, nothing slides at a constant speed by accident"
+   },
+   {
+    "id": "oleg",
+    "name": "Oleg",
+    "trade": "sound",
+    "job": "Sound design to picture",
+    "steps": [
+     "Mark the hits",
+     "Effects",
+     "Mix"
+    ],
+    "done_means": "Every hit within one frame"
+   },
+   {
+    "id": "mila",
+    "name": "Mila",
+    "trade": "anim",
+    "job": "Sizes and versions",
+    "steps": [
+     "16:9, 1:1, 9:16",
+     "With and without text",
+     "Export"
+    ],
+    "done_means": "Text readable at phone size in every format"
+   }
+  ],
+  "inspect": [
+   "jumps between scenes",
+   "type too small or outside the safe area",
+   "timing off the sound",
+   "banding or flicker",
+   "wrong colors against the style frame",
+   "loop that doesn't loop"
+  ],
+  "rules": [
+   "The style frame is approved before anything is animated.",
+   "Fonts, footage and models need a license that allows this use; list them.",
+   "Keep the working project files."
+  ]
+ },
+ "game-dev": {
+  "for": "Games and interactive 3D",
+  "config": {
+   "appsLine": "Blender, Unreal and other windows",
+   "trades": {
+    "rules": {
+     "bench": "saw",
+     "name": "Game rules"
+    },
+    "art": {
+     "bench": "forge",
+     "name": "3D and art"
+    },
+    "world": {
+     "bench": "mine",
+     "name": "Levels"
+    },
+    "words": {
+     "bench": "type",
+     "name": "Writing"
+    },
+    "test": {
+     "bench": "scout",
+     "name": "Testing"
+    },
+    "build": {
+     "bench": "sort",
+     "name": "Builds and files"
+    }
+   }
+  },
+  "crew": [
+   {
+    "id": "anya",
+    "name": "Anya",
+    "trade": "rules",
+    "job": "One game rule, with tests",
+    "steps": [
+     "Write the failing test",
+     "Make it pass",
+     "Run every test"
+    ],
+    "done_means": "All tests pass, new ones included"
+   },
+   {
+    "id": "boris",
+    "name": "Boris",
+    "trade": "art",
+    "job": "One prop or character, finished",
+    "steps": [
+     "Grey shape",
+     "Surface",
+     "In the engine, in game light"
+    ],
+    "done_means": "Holds up next to the reference at playing distance"
+   },
+   {
+    "id": "vera",
+    "name": "Vera",
+    "trade": "world",
+    "job": "One place, walkable",
+    "steps": [
+     "Grey blocks",
+     "Walk it",
+     "Dress it"
+    ],
+    "done_means": "Can be walked start to end, no holes, frame rate kept"
+   },
+   {
+    "id": "mila",
+    "name": "Mila",
+    "trade": "words",
+    "job": "Lines and screens",
+    "steps": [
+     "Draft",
+     "Read aloud",
+     "In the game"
+    ],
+    "done_means": "Every line fits its box and its speaker"
+   },
+   {
+    "id": "oleg",
+    "name": "Oleg",
+    "trade": "test",
+    "job": "Play it like a stranger",
+    "steps": [
+     "Play from the start",
+     "List the ten worst faults",
+     "Prove each with a picture"
+    ],
+    "done_means": "Every fault can be repeated by someone else"
+   }
+  ],
+  "inspect": [
+   "does it run from a clean start",
+   "tests",
+   "frame rate",
+   "things clipping or floating",
+   "what the player sees in the first ten seconds"
+  ],
+  "rules": [
+   "Only one agent at a time may use the engine or Blender.",
+   "Back up before a big change.",
+   "Every playable build comes with the command to start it and a short list of what to test."
+  ]
+ },
+ "software": {
+  "for": "Apps, websites, scripts, automations",
+  "config": {
+   "cloth": "TESTS FIRST",
+   "appsLine": "VS Code, the browser and other windows",
+   "trades": {
+    "plan": {
+     "bench": "type",
+     "name": "Plan"
+    },
+    "front": {
+     "bench": "forge",
+     "name": "Screens"
+    },
+    "back": {
+     "bench": "mine",
+     "name": "Server"
+    },
+    "data": {
+     "bench": "sort",
+     "name": "Data"
+    },
+    "test": {
+     "bench": "saw",
+     "name": "Tests"
+    },
+    "check": {
+     "bench": "scout",
+     "name": "Review"
+    }
+   }
+  },
+  "crew": [
+   {
+    "id": "anya",
+    "name": "Anya",
+    "trade": "plan",
+    "job": "Write the plan and the shared contract",
+    "steps": [
+     "What it does, in ten lines",
+     "Data and interfaces",
+     "Split into pieces"
+    ],
+    "done_means": "Two workers could start without asking anything"
+   },
+   {
+    "id": "boris",
+    "name": "Boris",
+    "trade": "back",
+    "job": "Server and data",
+    "steps": [
+     "Failing tests",
+     "Make them pass",
+     "Error cases"
+    ],
+    "done_means": "Tests pass, bad input is handled"
+   },
+   {
+    "id": "vera",
+    "name": "Vera",
+    "trade": "front",
+    "job": "Screens",
+    "steps": [
+     "Empty, loading, error and full states",
+     "Phone and desktop",
+     "Keyboard"
+    ],
+    "done_means": "Works at 360 px and with the keyboard alone"
+   },
+   {
+    "id": "oleg",
+    "name": "Oleg",
+    "trade": "test",
+    "job": "Whole-path tests",
+    "steps": [
+     "The main path",
+     "The three likeliest failures",
+     "Clean install"
+    ],
+    "done_means": "Runs from a fresh copy with the written steps"
+   }
+  ],
+  "inspect": [
+   "fresh install",
+   "tests",
+   "security basics: secrets, input, access",
+   "phone size",
+   "error messages a person can act on"
+  ],
+  "rules": [
+   "Work on a branch. Never push, deploy or delete data without a yes.",
+   "No secrets in code, logs or the camp's records."
+  ]
+ },
+ "newsroom": {
+  "for": "Journalism, documentaries in research, reports",
+  "config": {
+   "cloth": "TWO SOURCES",
+   "slogans": [
+    "THE GUARD CHECKS THE SOURCE",
+    "WHO SAYS SO?",
+    "DATE IT",
+    "NAME IT"
+   ],
+   "appsLine": "the browser and other windows",
+   "trades": {
+    "dig": {
+     "bench": "scout",
+     "name": "Research"
+    },
+    "docs": {
+     "bench": "sort",
+     "name": "Documents"
+    },
+    "call": {
+     "bench": "mine",
+     "name": "Interviews"
+    },
+    "write": {
+     "bench": "type",
+     "name": "Writing"
+    },
+    "fact": {
+     "bench": "saw",
+     "name": "Fact check"
+    }
+   }
+  },
+  "crew": [
+   {
+    "id": "anya",
+    "name": "Anya",
+    "trade": "dig",
+    "job": "Find what is known",
+    "steps": [
+     "Timeline",
+     "Main people and claims",
+     "What nobody has answered"
+    ],
+    "done_means": "Every line has a source and a date"
+   },
+   {
+    "id": "boris",
+    "name": "Boris",
+    "trade": "docs",
+    "job": "Primary documents",
+    "steps": [
+     "Find them",
+     "Read them",
+     "Pull the exact passages"
+    ],
+    "done_means": "Page numbers, no second-hand quotes"
+   },
+   {
+    "id": "vera",
+    "name": "Vera",
+    "trade": "call",
+    "job": "Interview plan",
+    "steps": [
+     "Who and why",
+     "Questions",
+     "Outreach drafts"
+    ],
+    "done_means": "Drafts only, nothing sent"
+   },
+   {
+    "id": "oleg",
+    "name": "Oleg",
+    "trade": "write",
+    "job": "The draft",
+    "steps": [
+     "Outline",
+     "Draft",
+     "Trim"
+    ],
+    "done_means": "Every claim links to the research"
+   },
+   {
+    "id": "mila",
+    "name": "Mila",
+    "trade": "fact",
+    "job": "Check every claim",
+    "steps": [
+     "List the claims",
+     "Check each against its source",
+     "Mark what is not proven"
+    ],
+    "done_means": "Each claim marked proven, disputed or unproven"
+   }
+  ],
+  "inspect": [
+   "claims without a source",
+   "quotes that don't match the original",
+   "numbers and dates",
+   "the other side missing",
+   "risk of naming a private person"
+  ],
+  "rules": [
+   "Never invent a quote, source or number.",
+   "Send nothing to anybody.",
+   "Mark plainly what is proven, disputed or unknown."
+  ]
+ },
+ "marketing": {
+  "for": "Campaigns, ads, launches, social calendars",
+  "config": {
+   "cloth": "SO WHAT?",
+   "appsLine": "the browser and other windows",
+   "trades": {
+    "study": {
+     "bench": "scout",
+     "name": "Research"
+    },
+    "copy": {
+     "bench": "type",
+     "name": "Copy"
+    },
+    "design": {
+     "bench": "forge",
+     "name": "Design"
+    },
+    "clip": {
+     "bench": "saw",
+     "name": "Video"
+    },
+    "plan": {
+     "bench": "sort",
+     "name": "Calendar"
+    },
+    "check": {
+     "bench": "saw",
+     "name": "Inspection"
+    }
+   }
+  },
+  "crew": [
+   {
+    "id": "anya",
+    "name": "Anya",
+    "trade": "study",
+    "job": "Audience and competitors",
+    "steps": [
+     "Who it is for",
+     "What others say",
+     "The one promise"
+    ],
+    "done_means": "One promise in one sentence, with proof"
+   },
+   {
+    "id": "boris",
+    "name": "Boris",
+    "trade": "copy",
+    "job": "Words",
+    "steps": [
+     "Ten hooks",
+     "Three full versions",
+     "Shorten"
+    ],
+    "done_means": "Each makes sense to a stranger in three seconds"
+   },
+   {
+    "id": "vera",
+    "name": "Vera",
+    "trade": "design",
+    "job": "Pictures",
+    "steps": [
+     "One direction",
+     "Set of sizes",
+     "Export"
+    ],
+    "done_means": "Readable at phone size"
+   },
+   {
+    "id": "oleg",
+    "name": "Oleg",
+    "trade": "plan",
+    "job": "Calendar",
+    "steps": [
+     "Dates and channels",
+     "Who does what",
+     "What to measure"
+    ],
+    "done_means": "Someone else could run it"
+   }
+  ],
+  "inspect": [
+   "claims that can't be proven",
+   "wrong prices or dates",
+   "brand colors and logo",
+   "sizes for each channel"
+  ],
+  "rules": [
+   "Post and spend nothing without a yes.",
+   "No invented reviews, numbers or customers."
+  ]
+ },
+ "research-and-writing": {
+  "for": "Reports, books, courses, studies, strategy",
+  "config": {
+   "cloth": "SAY IT PLAINLY",
+   "appsLine": "the browser and other windows",
+   "trades": {
+    "read": {
+     "bench": "scout",
+     "name": "Reading"
+    },
+    "sort": {
+     "bench": "sort",
+     "name": "Evidence"
+    },
+    "write": {
+     "bench": "type",
+     "name": "Writing"
+    },
+    "fig": {
+     "bench": "forge",
+     "name": "Figures"
+    },
+    "check": {
+     "bench": "saw",
+     "name": "Inspection"
+    }
+   }
+  },
+  "crew": [
+   {
+    "id": "anya",
+    "name": "Anya",
+    "trade": "read",
+    "job": "Read and summarize the sources",
+    "steps": [
+     "Source list",
+     "Notes with page numbers",
+     "Where they disagree"
+    ],
+    "done_means": "Every note can be traced"
+   },
+   {
+    "id": "boris",
+    "name": "Boris",
+    "trade": "sort",
+    "job": "Evidence table",
+    "steps": [
+     "Claims",
+     "Evidence for and against",
+     "Gaps"
+    ],
+    "done_means": "No claim without evidence"
+   },
+   {
+    "id": "vera",
+    "name": "Vera",
+    "trade": "write",
+    "job": "The draft",
+    "steps": [
+     "Outline",
+     "Draft",
+     "Cut a fifth"
+    ],
+    "done_means": "Conclusion first, one point per section"
+   },
+   {
+    "id": "oleg",
+    "name": "Oleg",
+    "trade": "fig",
+    "job": "Figures and tables",
+    "steps": [
+     "Pick what needs a picture",
+     "Draw",
+     "Check against the data"
+    ],
+    "done_means": "Every number matches its source"
+   }
+  ],
+  "inspect": [
+   "claims without a source",
+   "numbers that don't add up",
+   "sections that repeat",
+   "terms never explained"
+  ],
+  "rules": [
+   "Never invent a source.",
+   "Say what is a guess."
+  ]
+ },
+ "custom": {
+  "for": "Anything else: work out the trades from the job",
+  "config": {
+   "trades": {}
+  },
+  "crew": [],
+  "inspect": [
+   "does it do what was asked",
+   "what would embarrass us in front of a customer"
+  ],
+  "rules": []
+ }
+}
