@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Gulag</title>
+<meta name="claude:search" content="A live 3D prison camp for a crew of AI agents. Inmates in padded jackets work in a cutaway log barrack in the snow, behind a double row of wire, while Claude keeps guard from the watchtower. Fly between the workshop, barracks, mess hall, cooler, burial row and tower, click a person for their quota, notes, snapshots and live camera, and follow the camp radio. Also called an agent office, agent dashboard, sweatshop or headquarters.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="ui.css">
+</head><body>
+<main id="stage">
+  <header id="bar">
+    <h1 id="ttl">The Gulag</h1>
+    <p id="live" role="status"><i></i><span>Connecting</span></p>
+    <nav id="views" aria-label="Camera views"></nav>
+    <button id="hide" type="button" aria-pressed="false" aria-keyshortcuts="h" title="Hide or show the side panels (H)">Hide panels</button>
+  </header>
+  <div id="view">
+    <canvas id="scene" tabindex="-1" aria-hidden="true"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+  <section id="one" aria-label="One prisoner, seen from the watchtower" hidden>
+    <header><button id="onebk" class="b" type="button">Back to the screens</button><span id="onen"></span><button id="onep" class="b off" type="button" aria-label="Previous prisoner">‹</button><button id="onex" class="b off" type="button" aria-label="Next prisoner">›</button></header>
+    <div id="onebig"><span class="tag old">Recording of the work</span></div>
+    <div id="onetx"><h2 id="onenm"></h2><p id="onejob"></p><div id="oneq"></div><p id="onenow"></p></div>
+    <button id="onefile" class="b off" type="button">Full file</button>
+    <div id="onecam"><span class="tag old">Bench camera</span></div>
+  </section>
+  <p id="boothtip" hidden>Tap a screen to watch that prisoner.</p>
+    <div id="load">
+      <div class="gate l"></div><div class="gate r"></div>
+      <div class="sign"><p id="loadtxt" role="status">Opening the gates</p><div id="loadbar" role="progressbar" aria-label="Loading the 3D camp" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+    </div>
+  </div>
+  <div id="flat" role="status" hidden></div>
+  <div id="ask" role="status" hidden></div>
+  <aside id="left" class="panel" aria-label="The crew">
+    <h2 id="crewh">Roll call</h2>
+    <div class="body">
+      <p id="goal"></p>
+      <dl id="sum"></dl>
+      <p id="more"></p><p id="runs"></p>
+      <div id="total"><p><span id="totalh">Camp quota</span><b id="pct"></b></p><div class="track"><i></i></div></div>
+      <p id="how">Click anyone, here or in the camp, to read their file or give an order.</p>
+      <div id="crew"></div>
+      <div id="line" hidden><h3 id="linetxt"></h3><ol id="jobs"></ol></div>
+      <p id="empty">Waiting for the roll call…</p>
+    </div>
+  </aside>
+  <aside id="right" class="panel" aria-label="Camp radio">
+    <h2 id="radioh">Camp radio</h2>
+    <div class="body">
+      <p id="tower"></p>
+      <form id="allorder"><label for="allnote" id="allorderh">Order for the whole camp</label><div><input id="allnote" maxlength="500" autocomplete="off"><button class="b">Send</button></div><small id="allsaid" role="status"></small></form>
+      <ol id="radio"></ol>
+      <p id="static">Nothing on the air yet. Reports, checks and orders are read out here as they happen.</p>
+    </div>
+  </aside>
+  <div id="hint" role="status" hidden><p class="mouse">Drag to look around. W A S D or the arrow keys walk. Escape takes you back out, which is more than they get.</p><p class="touch">Drag to look around.</p><p class="touch"><button id="go" class="b" type="button">Hold to walk</button> <button id="out" class="b off" type="button">Get out</button></p></div>
+  <div id="show" role="status" hidden><p><b id="showtxt"></b><span id="showsub"></span></p><button id="skip" class="b" type="button" title="Skip (Esc)">Skip</button><button id="mute" class="b off" type="button">Sound off</button></div>
+  <a id="down" href="#shelf">Handed in, cameras and rounds</a>
+</main>
+<section id="shelf"><div class="wrap"><h2 id="shelfh">Handed in</h2><p id="noshelf"></p><div id="goods"></div></div></section>
+<section id="room"><div class="wrap"><h2 id="camsh">Camera room</h2><p id="camtxt"></p><div id="picks"></div><div id="cams"></div></div></section>
+<section id="rounds"><div class="wrap"><h2 id="roundsh">The guard's rounds</h2><p id="roundshow"></p><ul id="log"></ul><h3 id="puntxt" hidden>Discipline</h3><ul id="pun" hidden></ul></div></section>
+<nav id="crewbar" aria-label="The crew" hidden><button id="allbtn" type="button" aria-pressed="false" aria-keyshortcuts="l" title="Everybody's live view side by side (L)">All live views</button><div id="chips"></div></nav>
+<dialog id="all" aria-label="All live views"><button class="x" type="button" aria-label="Close all live views">×</button><h2>All live views</h2><p id="allsay" role="status"></p><div id="grid"></div></dialog>
+<dialog id="dlg" class="file" aria-label="Inmate file"><button class="x" type="button" aria-label="Close the file">×</button><div id="in"></div></dialog>
+<dialog id="tv" aria-label="Camera"><button class="x" type="button" aria-label="Close the camera">×</button><div id="tvin"></div></dialog>
+<dialog id="grave" aria-label="Who lies here"><button class="x" type="button" aria-label="Close the card">×</button><div id="gravein"></div></dialog>
+<script type="module" src="ui.js"></script>
+</body></html>
